@@ -1,0 +1,10 @@
+The x16-emulator provides early access to the x16 software.
+
+You can download the latest release from this GitHub project. It includes the x16emu executable and the ROM and chargen images. It also includes documentation on the kernal and basic (KERNAL-BASIC.html).
+
+## Kicking the Tires
+
+1. Run the emulator `./x16emu` or `x16emu.exe`
+1. You start with the BASIC 'READY' prompt. Enter the following: `10 PRINT"X16 IS AWESOME":GOTO 10`
+1. Type `RUN` and press the enter key.
+1. Press Ctrl-C to stop.
