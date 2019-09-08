@@ -1,4 +1,4 @@
-NOTE: Official (still subject to change) reference now available [here](https://github.com/commanderx16/x16-docs/blob/master/vera-module%20v0.6.pdf)
+NOTE: Official (still subject to change) reference now available [here](https://github.com/commanderx16/x16-docs/)
 
 [(Unofficial) Vera Interface Documentation By Stephen Horn](https://docs.google.com/document/d/1pFlevjsf_PRcOb0QLJp9IGihgYsVtUIxEW5ZZqtu0z0/edit?fbclid=IwAR0Z3XguUl5Od3PyDj-o_j335c_lPgXesB8VPaIVTI4lQud8VVQDpg7peuk)
 
