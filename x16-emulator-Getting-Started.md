@@ -8,3 +8,22 @@ You can download the latest release from this GitHub project. It includes the x1
 1. You start with the BASIC 'READY' prompt. Enter the following: `10 PRINT"X16 IS AWESOME":GOTO 10`
 1. Type `RUN` and press the enter key.
 1. Press Ctrl-C to stop.
+
+## Selecting a Keyboard Map (R30)
+
+From within the emulator you can press F9 to cycle through 13 keyboard layouts. Or use `./x16emu -keymap ___`.
+
+The available keymaps in R30 are:
+
+* en-us
+* en-gb
+* de
+* nordic
+* it
+* pl
+* hu
+* es
+* fr
+* de-ch
+* fr-be
+* pt-br
