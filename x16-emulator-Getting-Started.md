@@ -27,3 +27,21 @@ The available keymaps in R30 are:
 * de-ch
 * fr-be
 * pt-br
+
+## Building from scratch on Mac
+```bash
+# Compiler/Linker/Assembler
+git clone https://github.com/cc65/cc65.git && cd cc65
+make
+sudo make avail
+cd ../
+# ROM
+git clone https://github.com/commanderx16/x16-rom && cd x16-rom
+make
+cd ../
+# EMU
+brew install sdl2
+git clone https://github.com/commanderx16/x16-emulator && cd x16-emulator
+make
+./x16emu -rom ../x16-rom/rom.bin -char chargen.bin # (used one in distribution to start)
+```
