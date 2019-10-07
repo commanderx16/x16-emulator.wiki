@@ -10,6 +10,9 @@ Since device 1 is the default you can leave off the `,1` part. Just type `LOAD"H
 
 ## List BASIC Keywords
 
+** Note: This does not currently work, due to ROM banking. The BASIC ROM is not visible to PEEK. A later version of the 
+ROM should fix this issue. Watch [this issue](https://github.com/commanderx16/x16-rom/issues/17) for a possible solution.
+
     10 BASE=$C0A6
     20 FOR P=BASE TO BASE+286
     30 G = PEEK(P)
