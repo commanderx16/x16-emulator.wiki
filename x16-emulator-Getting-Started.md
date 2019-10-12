@@ -5,7 +5,10 @@ You can download [the latest release](https://github.com/commanderx16/x16-emulat
 ## Kicking the Tires
 
 1. Run the emulator `./x16emu` or `x16emu.exe`
-1. You start with the BASIC 'READY' prompt. Enter the following: `10 PRINT"X16 IS AWESOME!":GOTO 10`
+1. You start with the BASIC 'READY' prompt. Enter the following:
+    ```bas
+    10 PRINT"X16 IS AWESOME!":GOTO 10
+    ```
 1. Type `RUN`, and press the enter key.
 1. Press Ctrl-C to stop.
 
