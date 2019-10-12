@@ -1,10 +1,10 @@
-The Commander X16 can use up to 2048K of RAM, but the 6502 processor can only access 64K. How does it get around the 64K limit? The X16 RAM comes in two sections: low RAM (not quite 40K) is used by BASIC and is always visible. High RAM (up to 2048K or 2 megabytes) is accessed one 8K bank at a time through a 'window' at $A000-$BFFF (40960 to 49151).
+The Commander X16 can use up to 2048K of RAM, but the 6502 processor can access only 64K. How does it get around the 64K limit? The X16 RAM comes in two sections: low RAM (not quite 40K) is used by BASIC, and is always visible. High RAM (up to 2048K or 2 Mibibytes) is accessed one 8K bank at a time through a 'window' at $A000-$BFFF (40960 to 49151).
 
-There is also 128K of ROM which is also accessed through an 8K window at $C000-$DFFF (49152 to 57343).
+There is also 128K of ROM which is accessed through a 16K window at $C000-$FFFF (49152 to 65535).
 
-## Switching the RAM Bank
+### Switching the RAM Bank
 
-The active RAM bank is controlled by memory location $9F61 (40801). The default value is 0, which selects RAM bank 0. If you `POKE 40801,1` you will switch to bank 1. Here is a program that switches between banks 0, 1, and 2:
+The active RAM bank is controlled by memory location $9F61 (40801). The default value is 0, which selects RAM bank 0. If you `POKE 40801,1`, you will switch to bank 1. Here is a program that switches between banks 0, 1, and 2:
 
     10 POKE 40801,0
     20 POKE 40960,30
