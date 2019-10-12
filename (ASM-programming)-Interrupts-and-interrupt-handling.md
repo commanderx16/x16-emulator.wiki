@@ -25,7 +25,7 @@ When done, programs have two choices: They can perform a `jmp` instruction to wh
 
 If the program wishes to jump back to the kernal's interrupt handling, it must store the values of $0314 and $0315 before overwriting them:
 
-```
+```asm
 Default_irq_handler: !le16 $0000
 
 preserve_default_irq:
@@ -38,7 +38,7 @@ preserve_default_irq:
 
 At this point, the program can end its IRQ handler by jumping to the kernal's default handler:
 
-```
+```asm
 custom_irq_handler:
     ; Whatever code your program
     ; wanted to execute...
@@ -51,17 +51,17 @@ The kernal's default handler will ensure that it properly restores all processor
 
 If, on the other hand, the program would rather end the IRQ immediately and return to whatever code was interrupted, it must first restore the registers that kernal code had pushed onto the stack, followed by an `rti` instruction:
 
-```
+```asm
 custom_irq_handler:
     ; Whatever code your program
     ; wanted to execute...
     
     ; Return to whatever had been interrupted:
-    pha
+    pla
     tay
-    pha
+    pla
     tax
-    pha
+    pla
     rti
 ```
 
@@ -73,7 +73,7 @@ Detecting the Vera's interrupt requires checking $9F27 for the flag $01, whereas
 
 Consider the following example where the custom IRQ handles VSYNC:
 
-```
+```asm
 custom_irq_handler:
     lda $9F27
     and #$01
@@ -87,10 +87,10 @@ custom_irq_handler:
     
     ; Return to whatever had been interrupted:
 irq_done:
-    pha
+    pla
     tay
-    pha
+    pla
     tax
-    pha
+    pla
     rti
 ```
