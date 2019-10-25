@@ -4,4 +4,4 @@ Official (still subject to change) reference now available [here](https://github
 
 Useful while the official docs are being finalized.
 
-[Commander X16 VRAM allocation](https://www.youtube.com/watch?v=lmsd4d7vpzE)
+[CX16 VERA VRAM allocation guide mk2](https://www.youtube.com/watch?v=xZkSJ0Q6PO4)
