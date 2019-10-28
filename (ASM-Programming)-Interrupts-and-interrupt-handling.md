@@ -3,7 +3,7 @@
 |Address|Description                     |
 |-------|--------------------------------|
 |$FFFE  |(ROM) Universal interrupt vector|
-|$F512  |(ROM) Kernal interrupt selector |
+|$F583  |(ROM) Kernal interrupt selector |
 |$0316  |(RAM) BRK vector                |
 |$0314  |(RAM) IRQ vector                |
 
@@ -13,11 +13,11 @@ An interrupt is a signal to the CPU to stop whatever it's doing and execute the 
 
 When something triggers an interrupt on the CPU, the CPU is allowed to finish its current instruction before beginning the interrupt handler. Once done, it pushes the program counter to the stack followed by the processor's current status bits. If the interrupt was triggered by a "break" instruction (BRK), or else was caused by a non-maskable interrupt signal, it leaves these status bits alone. For all other interrupts, the processor clears the "Break" bit from the set of status bits that are pushed onto the stack.
 
-The processor then sets the program counter to the 16-bit address stored in $FFFE. As of r32, this address is $F512, which is in ROM.
+The processor then sets the program counter to the 16-bit address stored in $FFFE. As of r33, this address is $F583, which is in ROM.
 
 ## Interrupts on the X16
 
-Starting from $F512, the kernal pushes the contents of the A, X, and Y registers, in that order. It then reads the status bits that were pushed to the stack and checks for the "Break" flag. If that flag exists, it jumps to the 16-bit address stored at $0316 (the BRK handler), otherwise it jumps to the 16-bit address stored at $0314 (the IRQ handler).
+Starting from $F583, the kernal pushes the contents of the A, X, and Y registers, in that order. It then reads the status bits that were pushed to the stack and checks for the "Break" flag. If that flag exists, it jumps to the 16-bit address stored at $0316 (the BRK handler), otherwise it jumps to the 16-bit address stored at $0314 (the IRQ handler).
 
 Programs can set their own IRQ handlers by overwriting $0314 with the low byte of their handler's address, and $0315 with the high byte of their handler's address.
 
