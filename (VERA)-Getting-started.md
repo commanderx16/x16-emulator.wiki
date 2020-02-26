@@ -46,6 +46,8 @@ At system startup, the kernal maps a layer to start at VRAM address $00000, and 
 ```
 After setting the low, mid, and high bytes of our desired VRAM address to $00, this places a purple "A" in the top-left corner of the screen by writing $01 to VERA_DATA0.
 
+This is identical to doing `VPOKE0,0,1`.
+
 We can read from the VERA exactly the same way as we wrote to it, but reading from VERA_DATA0 instead of writing to it:
 ```BASIC
 10 POKE$9F20,0
@@ -53,6 +55,8 @@ We can read from the VERA exactly the same way as we wrote to it, but reading fr
 30 POKE$9F22,0
 40 PRINT PEEK($9F23)
 ```
+
+This is identical to doing `PRINT VPEEK(0,0)`.
 
 ## Reading or writing a sequence: The memory access increment
 
