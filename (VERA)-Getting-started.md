@@ -11,7 +11,7 @@ The VERA's configuration and its VRAM are not mapped directly into the memory ad
 |$9F24|VERA_DATA1|Data port 1|
 |$9F25|VERA_CTRL|Selects which VERA_DATA port to configure on $9F20-$9F22, can also reset the VERA to its defaults|
 |$9F26|VERA_IEN|Enables various interrupts from the VERA|
-|$9F27|VERA_DATA1|Shows which interrupts have fired, and can clear interrupt flags|
+|$9F27|VERA_ISR|Shows which interrupts have fired, and can clear interrupt flags|
 
 This page will focus on $9F20-$9F23, the basics of communicating with the VERA.
 
