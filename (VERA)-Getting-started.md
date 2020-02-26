@@ -116,3 +116,7 @@ If we'd wanted to change the color information as well, we could have done so ea
 110 POKE$9F23,$0C : POKE $9F23,33 : REM "L", COLOR 33
 120 POKE$9F23,$04 : POKE $9F23,33 : REM "D", COLOR 33
 ```
+
+## Why use POKE instead of VPOKE?
+
+In truth, there is relatively little reason to use POKE over VPOKE when communicating with the VERA. The overhead from using BASIC in either case vastly exceeds almost any performance gains you could expect from POKE. Assembly programmers don't have VPOKE, however, and so must rely on the memory-mapped registers to interact with the VERA.
