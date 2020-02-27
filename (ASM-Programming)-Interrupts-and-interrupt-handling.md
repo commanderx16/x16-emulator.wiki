@@ -115,13 +115,16 @@ enable_line_interrupt:
    sta $9F26
 ```
 
-We can detect this interrupt separately from the VSYNC interrupt by checking $9f27 for the flag $02.
+We can detect this interrupt separately from the VSYNC interrupt by checking $9f27 for the flag $02, and making sure to clear the flag if we chose to handle it:
 
 ```asm
 custom_irq_handler:
     lda $9F27
     and #$02
     beq vsync_interrupt
+
+    lda #$02
+    sta $9F27
 
     ; Whatever code you need to do
     ; on the line interrupt...
