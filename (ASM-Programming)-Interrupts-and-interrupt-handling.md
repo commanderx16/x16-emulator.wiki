@@ -123,12 +123,11 @@ custom_irq_handler:
     and #$02
     beq vsync_interrupt
 
-    lda #$02
-    sta $9F27
-
     ; Whatever code you need to do
     ; on the line interrupt...
 
+    lda #$02
+    sta $9F27
     jmp irq_done
 
 vsync_interrupt:
