@@ -90,3 +90,59 @@ irq_done:
     pla
     rti
 ```
+
+## Line interrupts
+
+The VERA can also generate interrupts at a specified line from 0 to 479. To enable this, first adjust the Composer's DC_IRQ_LINE_L and DC_IRQ_LINE_H ($F0009 and $F000A) to the low and high bytes of the line number you want the interrupt to occur at, then enable the line interrupt on the VERA's $9f26 by OR'ing the flag $02 into it.
+
+Consider this example, in which we set the VERA to generate a line interrupt at line 240:
+
+```asm
+set_interrupt_to_line_240:
+    lda #$09
+    sta $9F20
+    lda #$00
+    sta $9F21
+    lda #$1F
+    sta $9F22
+    lda #240
+    sta $9F23
+    stz $9F23
+
+enable_line_interrupt:
+   lda $9F26
+   ora #$02
+   sta $9F26
+```
+
+We can detect this interrupt separately from the VSYNC interrupt by checking $9f27 for the flag $02.
+
+```asm
+custom_irq_handler:
+    lda $9F27
+    and #$02
+    beq vsync_interrupt
+
+    ; Whatever code you need to do
+    ; on the line interrupt...
+
+    jmp irq_done
+
+vsync_interrupt:
+    lda $9F27
+    and #$01
+    beq irq_done
+
+    ; Whatever code your program
+    ; wanted to execute...
+
+    lda #$01
+    sta $9F27
+
+    ; Return to whatever had been interrupted:
+irq_done:
+    ply
+    plx
+    pla
+    rti
+```
