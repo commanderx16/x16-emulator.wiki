@@ -37,18 +37,32 @@ We'll leave the details of these registers for other pages.
 
 ## Writing and reading with the VERA
 
-At system startup, the kernal maps a layer to start at VRAM address $00000, and leaves the VERA configured to use VERA_DATA0 for reading and writing. $00000 corresponds to the top-left corner of the screen, so we can write a character to it through VERA_DATA0 with the following BASIC:
+At system startup, the kernal maps a layer to start at VRAM address $00000, and leaves the VERA configured to use VERA_DATA0 for reading and writing. $00000 corresponds to the top-left corner of the screen, so we can write a character to it through VERA_DATA0 with the following examples:
+### BASIC
 ```BASIC
 10 POKE$9F20,0
 20 POKE$9F21,0
 30 POKE$9F22,0
 40 POKE$9F23,1
 ```
-After setting the low, mid, and high bytes of our desired VRAM address to $00, this places a purple "A" in the top-left corner of the screen by writing $01 to VERA_DATA0.
 
 This is identical to doing `VPOKE0,0,1`.
 
+### 6502
+```ASM
+stz $9F20
+stz $9F21
+stz $9F22
+lda #1
+sta $9F23
+```
+
+After setting the low, mid, and high bytes of our desired VRAM address to $00, this places a purple "A" in the top-left corner of the screen by writing $01 to VERA_DATA0.
+
 We can read from the VERA exactly the same way as we wrote to it, but reading from VERA_DATA0 instead of writing to it:
+
+### BASIC
+
 ```BASIC
 10 POKE$9F20,0
 20 POKE$9F21,0
@@ -57,6 +71,15 @@ We can read from the VERA exactly the same way as we wrote to it, but reading fr
 ```
 
 This is identical to doing `PRINT VPEEK(0,0)`.
+
+
+### 6502
+```ASM
+stz $9F20
+stz $9F21
+stz $9F22
+lda $9F23
+```
 
 ## Reading or writing a sequence: The memory access increment
 
@@ -83,40 +106,78 @@ The upper 4 bits of register $9F22 contains the "memory access increment" value,
 
 This can be useful when we want to quickly read or write a series of bytes to the VERA without needing to setup the VRAM address in-between each byte. For instance, if we wanted to write "HELLO WORLD" to the console after startup, we might do the following:
 
+### BASIC
+
 ```BASIC
-10 POKE$9F20,0 : POKE$9F21,0 : POKE$9F22,$20
-20 POKE$9F23,$08 : REM "H"
-30 POKE$9F23,$05 : REM "E"
-40 POKE$9F23,$0C : REM "L"
-50 POKE$9F23,$0C : REM "L"
-60 POKE$9F23,$0F : REM "O"
-70 POKE$9F23,$60 : REM " "
-80 POKE$9F23,$17 : REM "W"
-90 POKE$9F23,$0F : REM "O"
-100 POKE$9F23,$12 : REM "R"
-110 POKE$9F23,$0C : REM "L"
-120 POKE$9F23,$04 : REM "D"
+5 REM "HELLO WORLD"
+10 DIM H(11):H(1)=8 :H(2)=5 :H(3)=12:H(4)=12 :H(5)=15:H(6)=$60
+20           H(7)=23:H(8)=15:H(9)=18:H(10)=12:H(11)=4
+30 POKE$9F20,0 : POKE$9F21,8 : POKE$9F22,$20
+35 REM PRINT HELLO WORLD TO SCREEN
+40 FOR X=1 TO 11 : POKE$9F23,H(X) : NEXT
+```
+
+### 6502
+
+```ASM
+hello: 
+    !byte $08, $05, $0C, $0C, $0F, $60, $17, $0F, $12, $0C, $04 ; "HELLO WORLD"
+
+print_hello:
+    stz $9F20
+    stz $9F21
+    lda #$20
+    sta $9F22
+    ldy #0
+loop:
+    lda hello,y
+    sta $9F23
+    iny
+    cpy #11
+    bne loop
+    rts
 ```
 
 This chooses a memory access increment value of "2", because the VERA's default settings use a character size that is 2 bytes wide: The first byte is the character, the second is coloring information. By skipping every other byte this way, we can write text without changing the color information. 
 
 If we'd wanted to change the color information as well, we could have done so easily with a different increment value:
 
+### BASIC 
+
 ```BASIC
-10 POKE$9F20,0 : POKE$9F21,0 : POKE$9F22,$10 : REM"INCREMENT OF 1 INSTEAD
-20 POKE$9F23,$08 : POKE $9F23,33 : REM "H", COLOR 33
-30 POKE$9F23,$05 : POKE $9F23,33 : REM "E", COLOR 33
-40 POKE$9F23,$0C : POKE $9F23,33 : REM "L", COLOR 33
-50 POKE$9F23,$0C : POKE $9F23,33 : REM "L", COLOR 33
-60 POKE$9F23,$0F : POKE $9F23,33 : REM "O", COLOR 33
-70 POKE$9F23,$60 : POKE $9F23,33 : REM " ", COLOR 33
-80 POKE$9F23,$17 : POKE $9F23,33 : REM "W", COLOR 33
-90 POKE$9F23,$0F : POKE $9F23,33 : REM "O", COLOR 33
-100 POKE$9F23,$12 : POKE $9F23,33 : REM "R", COLOR 33
-110 POKE$9F23,$0C : POKE $9F23,33 : REM "L", COLOR 33
-120 POKE$9F23,$04 : POKE $9F23,33 : REM "D", COLOR 33
+5 REM "HELLO WORLD"
+10 DIM H(11):H(1)=8 :H(2)=5 :H(3)=12:H(4)=12 :H(5)=15:H(6)=$60
+20           H(7)=23:H(8)=15:H(9)=18:H(10)=12:H(11)=4
+30 POKE$9F20,0 : POKE$9F21,8 : POKE$9F22,$10
+35 REM PRINT HELLO WORLD TO SCREEN
+40 FOR X=1 TO 11 : POKE$9F23,H(X) : POKE$9F23,33 : NEXT
+```
+
+### 6502
+
+```ASM
+hello: 
+    !byte $08, $05, $0C, $0C, $0F, $60, $17, $0F, $12, $0C, $04 ; "HELLO WORLD"
+
+print_hello:
+    stz $9F20
+    stz $9F21
+    lda #$10 ; Increment of 1 instead
+    sta $9F22
+    ldy #0
+loop:
+    lda hello,y
+    sta $9F23
+    lda #33
+    sta $9F23
+    iny
+    cpy #11
+    bne loop
+    rts
 ```
 
 ## Why use POKE instead of VPOKE?
 
-In truth, there is relatively little reason to use POKE over VPOKE when communicating with the VERA. The overhead from using BASIC in either case vastly exceeds almost any performance gains you could expect from POKE. Assembly programmers don't have VPOKE, however, and so must rely on the memory-mapped registers to interact with the VERA.
+In truth, when writing BASIC programs, there is relatively little reason to use POKE over VPOKE when communicating with the VERA. The overhead from using BASIC in either case vastly exceeds almost any performance gains you could expect from POKE. 
+
+Assembly programmers don't have VPOKE, however, and so must rely on the memory-mapped registers to interact with the VERA. But when you consider any VPOKE macro they might write will expand to 3 extra pairs of `lda`/`sta` instructions for each byte written, setting aside any additional math that may be required to determine the VRAM address, it quickly becomes obvious just how much faster it is to setup VERA_DATA0's automatic address increment once and then quickly stream a block of data to it.
