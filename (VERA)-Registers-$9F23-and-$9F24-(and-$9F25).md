@@ -60,6 +60,8 @@ hello:
     !byte $08, $05, $0C, $0C, $0F, $60, $17, $0F, $12, $0C, $04 ; "HELLO WORLD"
 
 print_hello:
+    lda #1
+    sta $9F25
     stz $9F20
     stz $9F21
     lda #$20
