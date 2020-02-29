@@ -109,12 +109,11 @@ This can be useful when we want to quickly read or write a series of bytes to th
 ### BASIC
 
 ```BASIC
-5 REM "HELLO WORLD"
-10 DIM H(11):H(1)=8 :H(2)=5 :H(3)=12:H(4)=12 :H(5)=15:H(6)=$60
-20           H(7)=23:H(8)=15:H(9)=18:H(10)=12:H(11)=4
+10 REM "HELLO WORLD"
+20 DATA 8,5,12,12,15,$60,23,15,18,12,4
 30 POKE$9F20,0 : POKE$9F21,8 : POKE$9F22,$20
-35 REM PRINT HELLO WORLD TO SCREEN
-40 FOR X=1 TO 11 : POKE$9F23,H(X) : NEXT
+40 REM PRINT HELLO WORLD TO SCREEN
+50 FOR X=1 TO 11 : READ A : POKE$9F23,A : NEXT
 ```
 
 ### 6502
@@ -145,12 +144,11 @@ If we'd wanted to change the color information as well, we could have done so ea
 ### BASIC 
 
 ```BASIC
-5 REM "HELLO WORLD"
-10 DIM H(11):H(1)=8 :H(2)=5 :H(3)=12:H(4)=12 :H(5)=15:H(6)=$60
-20           H(7)=23:H(8)=15:H(9)=18:H(10)=12:H(11)=4
+10 REM "HELLO WORLD"
+20 DATA 8,5,12,12,15,$60,23,15,18,12,4
 30 POKE$9F20,0 : POKE$9F21,8 : POKE$9F22,$10
-35 REM PRINT HELLO WORLD TO SCREEN
-40 FOR X=1 TO 11 : POKE$9F23,H(X) : POKE$9F23,33 : NEXT
+40 REM PRINT HELLO WORLD TO SCREEN
+50 FOR X=1 TO 11 : READ A : POKE$9F23,A : POKE$9F23,33 : NEXT
 ```
 
 ### 6502
