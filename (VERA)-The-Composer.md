@@ -90,13 +90,38 @@ The video signal is always 640x480, regardless of any other settings, so if you 
 
 That's $00A, $276, $00A, $1D6, respectively, so you would write $0A, $76, $0A, and $D6 to VRAM addresses $0F0004-$0F0007. That leaves $0F0008 with its special format, which becomes %00101000, or $28, specifying all the most-significant bits that didn't fit into the other addresses.
 
-Try this in BASIC:
+Try this example:
+
+### BASIC
+
 ```BASIC
 10 VPOKE $0F,$04,$0A
 20 VPOKE $0F,$05,$76
 30 VPOKE $0F,$06,$0A
 40 VPOKE $0F,$07,$D6
 50 VPOKE $0F,$08,$28
+```
+
+### 6502
+
+```ASM
+; Configure $9F23 to $0F0004, with an address auto-increment of 1
+lda #$04
+sta $9F20
+stz $9F21
+lda #$1F
+sta $9F22
+; Setup box
+lda #$0A
+sta $9F23
+lda #$76
+sta $9F23
+lda #$0A
+sta $9F23
+lda #$D6
+sta $9F23
+lda #$28
+sta $9F23
 ```
 
 The display area is then the 620x460 pixel area not taken up by the border. A sprite placed at (0, 0) will be completely visible, located at the top-left corner of the display area and not overlapping with the border. If the sprite were moved left one pixel, it would become truncated because nothing is shown on top of the system border. The tilemaps also respect this. As previously stated, asides from having a system border color, this is analogous to reducing the display size to a bespoke resolution, and pretending that the border area no longer exists.
