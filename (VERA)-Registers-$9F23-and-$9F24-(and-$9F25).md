@@ -1,3 +1,5 @@
+This page refers to the VERA 0.8 and needs to be updated for emulator versions r37 and later.
+
 # Registers $9F23 and $9F24 (and $9F25)
 
 Reading and writing memory on the VERA is very straightforward: Write the low, middle, and high bytes of the VRAM address to registers $9F20, $9F21, and $9F22, respectively, with your automatic address increment value set in the upper 4 bits of register $9F22. Then read or write data on register $9F23. 
