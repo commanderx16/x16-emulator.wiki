@@ -1,3 +1,5 @@
+This page refers to the VERA 0.8 and needs to be updated for emulator versions r37 and later.
+
 # The Composer
 
 |VRAM Address|Description                                            |
