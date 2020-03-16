@@ -15,7 +15,7 @@ For experienced 8-bit and 16-bit programmers accustomed to thinking about 24-bit
 
 ## VRAM
 
-The VERA has 129,472‬ bytes of VRAM (exactly 640 bytes less than 128KiB) starting at address $00000, running through $1F9BF. The addresses $1F9C0-$1FFFF are reserved for other features of the VERA. VRAM is accessed through registers $9F20-$9F23.
+The VERA has 129,472‬ bytes of VRAM (exactly 1,600 bytes less than 128KiB) starting at address $00000, running through $1F9BF. The addresses $1F9C0-$1FFFF are reserved for other features of the VERA. VRAM is accessed through registers $9F20-$9F23.
 
 ## Writing and reading with the VERA
 
