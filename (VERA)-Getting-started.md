@@ -1,3 +1,5 @@
+This page refers to the VERA 0.8 and needs to be updated for emulator versions r37 and later.
+
 # Getting Started
 
 The VERA's configuration and its VRAM are not mapped directly into the memory address space of the Commander X16. Instead, only a small handful of ports are mapped, through which we communicate with the VERA and can transfer data. These memory addresses are:
