@@ -30,7 +30,7 @@ This is interpreted as follows:
 
 |Bytes          |Description                                                             |
 |---------------|------------------------------------------------------------------------|
-|$0C $08        |Little-endian order $080B, 2-byte pointer to the next line of BASIC code|
+|$0C $08        |Little-endian order $080C, 2-byte pointer to the next line of BASIC code|
 |$01 $00        |Little-endian order $0001, line number "1"                              |
 |$9E            |"SYS" token in BASIC encoding                                           |
 |$20            |PETSCII "space" character                                               |
