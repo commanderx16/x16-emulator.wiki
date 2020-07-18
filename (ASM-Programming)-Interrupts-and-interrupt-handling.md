@@ -19,11 +19,21 @@ The processor then sets the program counter to the 16-bit address stored in $FFF
 
 Starting from $F583, the Kernal pushes the contents of the A, X, and Y registers, in that order. It then reads the status bits that were pushed to the stack, and checks for the "Break" flag. If that flag exists, it jumps to the 16-bit address stored at $0316 (the BRK handler), otherwise it jumps to the 16-bit address stored at $0314 (the IRQ handler).
 
-Programs can set their own IRQ handlers by overwriting $0314 with the low byte of their handler's address, and $0315 with the high byte of their handler's address.
+Programs can set their own IRQ handlers by overwriting $0314 with the low byte of their handler's address, and $0315 with the high byte of their handler's address. When you do this, make sure interrupts have been suppressed with the `sei` instruction, first, or your program may crash!
 
+```asm
+set_custom_irq_handler:
+    sei
+    lda #<custom_irq_handler
+    sta $0314
+    lda #>custom_irq_handler
+    sta $0315
+    cli
+    rts
+```
 When done, programs have two choices: They can perform a `jmp` instruction to whatever address the Kernal had previously written to $0314, or it can exit the interrupt process manually.
 
-If the program wishes to jump back to the Kernal's interrupt handling, it must store the values of $0314 and $0315 before overwriting them:
+If the program wishes to jump back to the Kernal's interrupt handling, it must store the values of $0314 and $0315 **before** overwriting them:
 
 ```asm
 Default_irq_handler: !le16 $0000
