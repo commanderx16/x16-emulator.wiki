@@ -103,21 +103,17 @@ irq_done:
 
 ## Line interrupts
 
-The VERA can also generate interrupts at a specified line from 0 to 479. To enable this, first adjust the Composer's DC_IRQ_LINE_L and DC_IRQ_LINE_H ($F0009 and $F000A) to the low and high bytes of the line number you want the interrupt to occur at, then enable the line interrupt on the VERA's $9F26 by OR'ing the flag $02 into it.
+The VERA can also generate interrupts at a specified line from 0 to 479. To enable this, first adjust the IRQ_LINE at IRQLINE_L and IEN ($9F28 and $9F26) to the line number you want the interrupt to occur at, then enable the line interrupt on the VERA's $9F26 by OR'ing the flag $02 into it.
 
-Consider this example, in which we set the VERA to generate a line interrupt at line 240:
+Consider this example, in which we set the VERA to generate a line interrupt at line 240 ($F0):
 
 ```asm
 set_interrupt_to_line_240:
-    lda #$09
-    sta $9F20
-    lda #$00
-    sta $9F21
-    lda #$1F
-    sta $9F22
-    lda #240
-    sta $9F23
-    stz $9F23
+    lda #$F0
+    sta $9F28
+    lda $9F26
+    and #%01111111 ; clear the bit 8 of the IRQ_LINE
+    sta $9F26
 
 enable_line_interrupt:
    lda $9F26
